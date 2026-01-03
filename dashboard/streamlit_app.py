@@ -330,7 +330,7 @@ if page == "Overview":
 
     with col1:
         st.subheader("7-Day Forecast Timeline")
-        st.plotly_chart(create_forecast_timeline(forecast_df), use_container_width=True)
+        st.plotly_chart(create_forecast_timeline(forecast_df), use_container_width=True, key="overview_forecast_timeline")
 
     with col2:
         st.subheader("⚠️ High-Alert Hours")
@@ -357,11 +357,11 @@ if page == "Overview":
 
     with col1:
         st.subheader("Zone Overlap Heatmap")
-        st.plotly_chart(create_zone_heatmap(overlap_df), use_container_width=True)
+        st.plotly_chart(create_zone_heatmap(overlap_df), use_container_width=True, key="overview_zone_heatmap")
 
     with col2:
         st.subheader("Peak Hour Distribution")
-        st.plotly_chart(create_hour_distribution(peaks_df), use_container_width=True)
+        st.plotly_chart(create_hour_distribution(peaks_df), use_container_width=True, key="overview_hour_distribution")
 
 
 elif page == "Historical Analysis":
@@ -393,7 +393,7 @@ elif page == "Historical Analysis":
 
         # Peak hour distribution
         st.subheader("Peak Hour Distribution")
-        st.plotly_chart(create_hour_distribution(filtered_peaks), use_container_width=True)
+        st.plotly_chart(create_hour_distribution(filtered_peaks), use_container_width=True, key="historical_hour_distribution")
 
         # Data table
         st.subheader("Peak Hours Data")
@@ -468,7 +468,7 @@ elif page == "7-Day Forecast":
         )
 
         fig.update_layout(height=500)
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key="forecast_zone_timeline")
 
         # Data table
         st.subheader("Forecast Data")
@@ -495,7 +495,7 @@ elif page == "Zone Comparison":
 
         if selected_zones:
             st.subheader("Average Peak Values by Zone")
-            st.plotly_chart(create_zone_comparison(peaks_df, selected_zones), use_container_width=True)
+            st.plotly_chart(create_zone_comparison(peaks_df, selected_zones), use_container_width=True, key="zone_comparison_bar")
 
             # Overlap comparison
             if not overlap_df.empty:
@@ -511,6 +511,6 @@ elif page == "Zone Comparison":
                 )
                 fig.update_layout(height=400, showlegend=False)
                 fig.update_yaxes(tickformat=".0%")
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, use_container_width=True, key="zone_overlap_box")
         else:
             st.info("Select at least one zone to compare")
